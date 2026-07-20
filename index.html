@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ITZY — Loading</title>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Quicksand:wght@400;600&display=swap" rel="stylesheet"/>
+   <link rel="icon" type="image/png" href="imgs/favicon.jpg"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 100vw; height: 100vh;
+      overflow: hidden;
+      background: #87ceeb;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* ── FRAMES ── */
+    .frame {
+      position: absolute; inset: 0;
+      opacity: 0;
+      transition: none;
+    }
+    .frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .frame.active { opacity: 1; }
+
+    /* ── OVERLAY: logo + texto ── */
+    .overlay {
+      position: absolute; inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 3.5rem;
+      pointer-events: none;
+    }
+
+    .overlay-logo {
+      font-family: 'Italiana', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      letter-spacing: 12px;
+      color: #ffffff;
+      text-shadow:
+        0 2px 20px rgba(148,199,190,.6),
+        0 0 60px rgba(255,255,255,.3);
+      animation: logoPulse 1.8s ease-in-out infinite;
+      margin-bottom: .8rem;
+    }
+    @keyframes logoPulse {
+      0%,100% { opacity: .85; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.03); }
+    }
+
+    .overlay-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.8);
+      animation: fadeText 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes fadeText {
+      from { opacity: .5; }
+      to   { opacity: 1; }
+    }
+
+    /* Dots */
+    .dots { display: inline-flex; gap: 4px; margin-left: 4px; }
+    .dots span {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: rgba(255,255,255,.8);
+      animation: dotBounce .8s ease-in-out infinite;
+      display: inline-block;
+    }
+    .dots span:nth-child(2) { animation-delay: .15s; }
+    .dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes dotBounce {
+      0%,100% { transform: translateY(0); opacity: .5; }
+      50%      { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* ── FADE OUT al terminar ── */
+    .loader-wrap {
+      position: fixed; inset: 0; z-index: 9999;
+      transition: opacity .6s ease;
+    }
+    .loader-wrap.done { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+
+<div class="loader-wrap" id="loaderWrap">
+
+  <!-- 12 frames de la secuencia -->
+  <div class="frame active" id="f0"><img src="imgs/loading/loading_1.png"  alt=""/></div>
+  <div class="frame"        id="f1"><img src="imgs/loading/loading_2.png"  alt=""/></div>
+  <div class="frame"        id="f2"><img src="imgs/loading/loading_3.png"  alt=""/></div>
+  <div class="frame"        id="f3"><img src="imgs/loading/loading_4.png"  alt=""/></div>
+  <div class="frame"        id="f4"><img src="imgs/loading/loading_5.png"  alt=""/></div>
+  <div class="frame"        id="f5"><img src="imgs/loading/loading_6.png"  alt=""/></div>
+  <div class="frame"        id="f6"><img src="imgs/loading/loading_7.png"  alt=""/></div>
+  <div class="frame"        id="f7"><img src="imgs/loading/loading_8.png"  alt=""/></div>
+  <div class="frame"        id="f8"><img src="imgs/loading/loading_9.png"  alt=""/></div>
+  <div class="frame"        id="f9"><img src="imgs/loading/loading_10.png" alt=""/></div>
+  <div class="frame"       id="f10"><img src="imgs/loading/loading_11.png" alt=""/></div>
+  <div class="frame"       id="f11"><img src="imgs/loading/loading_12.png" alt=""/></div>
+
+  <!-- Logo y texto encima -->
+  <div class="overlay">
+    <div class="overlay-logo"></div>
+    <div class="overlay-text">
+      
+      <span class="dots">
+        <span></span><span></span><span></span>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const TOTAL       = 12;
+  const FRAME_MS    = 220;   // velocidad en ms por frame mientras mas bajo mas rapido
+  const LOOPS       = 2;    //  cuántas veces repite la animación antes de cerrar
+  const REDIRECT_TO = 'home.html'; // página a la que redirige al terminar
+
+  const frames  = Array.from({ length: TOTAL }, (_, i) => document.getElementById(`f${i}`));
+  const wrap    = document.getElementById('loaderWrap');
+
+  let current = 0;
+  let loop    = 0;
+
+  // Precargar todas las imágenes
+  let loaded = 0;
+  frames.forEach(f => {
+    const img = f.querySelector('img');
+    if (img.complete) {
+      loaded++;
+    } else {
+      img.addEventListener('load',  () => { loaded++; });
+      img.addEventListener('error', () => { loaded++; }); // si falla, igual continúa
+    }
+  });
+
+  function nextFrame() {
+    frames[current].classList.remove('active');
+    current++;
+
+    if (current >= TOTAL) {
+      current = 0;
+      loop++;
+
+      // Al terminar los loops, mostrar último frame y redirigir
+      if (loop >= LOOPS) {
+        frames[TOTAL - 1].classList.add('active');
+        setTimeout(() => {
+          wrap.classList.add('done');
+          setTimeout(() => {
+            window.location.href = REDIRECT_TO;
+          }, 650);
+        }, 300);
+        return;
+      }
+    }
+
+    frames[current].classList.add('active');
+    setTimeout(nextFrame, FRAME_MS);
+  }
+
+  // Arrancar cuando las imágenes estén listas
+  function start() { setTimeout(nextFrame, FRAME_MS); }
+
+  const checkReady = setInterval(() => {
+    if (loaded >= TOTAL) { clearInterval(checkReady); start(); }
+  }, 50);
+  setTimeout(() => { clearInterval(checkReady); start(); }, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MIDZY World — ITZY Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+   <link rel="icon" type="image/png" href="imgs/favicon.jpg"/>
+  <script>if(localStorage.getItem("itzy-theme")==="dark")document.body.classList.add("dark");</script>
+  <style>
+
+    /* Inicio*/
+    .mw-hero {
+      padding-top: 72px;
+      padding-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 15% 60%, rgba(203,191,223,.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 30%, rgba(148,199,190,.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(242,212,203,.2)  0%, transparent 40%),
+        var(--cream);
+    }
+    .mw-hero .wonder-circle:nth-child(1) { width:220px;height:220px;border-color:rgba(148,199,190,.22);top:12%;left:3%;animation-delay:0s; }
+    .mw-hero .wonder-circle:nth-child(2) { width:300px;height:300px;border-color:rgba(203,191,223,.25);top:5%;right:4%;animation-delay:2s; }
+    .mw-hero .wonder-circle:nth-child(3) { width:140px;height:140px;border-color:rgba(242,212,203,.3);bottom:8%;left:15%;animation-delay:3.5s; }
+    .mw-hero .wonder-circle:nth-child(4) { width:100px;height:100px;border-color:rgba(148,199,190,.2);bottom:12%;right:12%;animation-delay:1.5s; }
+
+    .mw-hero-inner {
+      position: relative; z-index: 2;
+      padding: 4rem 2rem 0;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body); font-weight: 500; font-size: .72rem;
+      letter-spacing: 6px; text-transform: uppercase; color: var(--sage-dk);
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin-bottom: 1rem; animation: fadeUp .7s .1s both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: inline-block; width: 30px; height: 1px; background: var(--sage);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      line-height: .88; color: var(--ink); letter-spacing: 2px;
+      margin-bottom: .6rem; animation: fadeUp .7s .2s both;
+    }
+    .hero-title em { font-style: italic; color: var(--sage-dk); }
+    .hero-sub {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 1.1rem; color: var(--ink-lt);
+      max-width: 500px; margin: 0 auto;
+      animation: fadeUp .7s .3s both;
+    }
+
+    .hero-globe {
+      font-size: 5rem;
+      margin: 2rem auto 0;
+      display: block;
+      animation: fadeUp .7s .4s both, floatGlobe 4s ease-in-out infinite;
+    }
+    @keyframes floatGlobe {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .global-banner {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      animation: fadeUp .7s .5s both;
+    }
+    .global-card {
+      background: var(--sage);
+      border-radius: 24px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 50px rgba(148,199,190,.4);
+    }
+    .global-card::before {
+      content: '🌏';
+      position: absolute;
+      font-size: 10rem;
+      right: -1rem; top: 50%;
+      transform: translateY(-50%);
+      opacity: .12;
+      pointer-events: none;
+    }
+
+    .global-card::after {
+      content: '♥  ♣  ♦  ♠';
+      position: absolute;
+      bottom: 1rem; left: 2rem;
+      font-size: .9rem;
+      color: rgba(255,255,255,.15);
+      letter-spacing: .6rem;
+      pointer-events: none;
+    }
+    .global-label {
+      font-family: var(--font-body); font-size: .65rem; font-weight: 600;
+      letter-spacing: 5px; text-transform: uppercase;
+      color: rgba(255,255,255,.7); margin-bottom: .5rem;
+    }
+    .global-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--white); line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .global-name em { font-style: italic; color: rgba(255,255,255,.7); }
+    .global-desc {
+      font-family: var(--font-body); font-size: .82rem;
+      color: rgba(255,255,255,.65); line-height: 1.6;
+      max-width: 420px;
+    }
+    .global-btn {
+      display: inline-flex; align-items: center; gap: .7rem;
+      padding: .9rem 2rem;
+      background: var(--white);
+      border-radius: 100px;
+      font-family: var(--font-body); font-weight: 600;
+      font-size: .78rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--sage-dk);
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,.1);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .global-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.15);
+    }
+    .global-btn svg { width: 16px; height: 16px; }
+
+    .mw-body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 6rem;
+    }
+
+    .region-group { margin-bottom: 4rem; }
+    .region-label {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .region-label-text {
+      font-family: var(--font-display);
+      font-size: 1.8rem; letter-spacing: 3px;
+      color: var(--ink); white-space: nowrap;
+    }
+    .region-label-text em { font-style: italic; color: var(--sage-dk); }
+    .region-label-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(148,199,190,.45), transparent);
+    }
+
+    .fanpage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .fp-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1.5px solid rgba(148,199,190,.2);
+      box-shadow: 0 2px 12px rgba(148,199,190,.08);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .fp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(148,199,190,.2);
+      border-color: rgba(148,199,190,.45);
+    }
+
+    .fp-flag { font-size: 2rem; flex-shrink: 0; line-height: 1; }
+
+    .fp-info { flex: 1; min-width: 0; }
+    .fp-country {
+      font-family: var(--font-body); font-weight: 600;
+      font-size: .82rem; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fp-handle {
+      font-family: var(--font-body); font-size: .7rem;
+      color: var(--ink-lt); margin-top: .1rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .fp-social {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .fp-social svg { width: 14px; height: 14px; }
+    .fp-social.twitter  { background: #e8f4fd; color: #1da1f2; }
+    .fp-social.instagram{ background: #fce4ec; color: #e1306c; }
+    .fp-social.facebook { background: #e8eaf6; color: #3b5998; }
+    .fp-social.tiktok   { background: #f3e5f5; color: #69c9d0; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--sage-xlt);
+      border-top: 1.5px solid rgba(148,199,190,.25);
+      padding: 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem; letter-spacing: 6px;
+      color: var(--ink); opacity: .45;
+    }
+    .footer-center {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 5px; color: var(--sage-dk); text-transform: uppercase;
+    }
+    .footer-copy {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 1.5px; color: var(--ink-lt); text-align: right;
+    }
+
+    .icon-twitter  { fill: currentColor; }
+    .icon-ig       { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .icon-fb       { fill: currentColor; }
+    .icon-tiktok   { fill: currentColor; }
+    .icon-link     { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  </style>
+</head>
+<body>
+
+  <!-- Petalos cayendo -->
+  <div class="float-deco" aria-hidden="true">
+    <div class="petal" style="width:14px;height:14px;background:var(--sage-lt);left:8%;animation-duration:12s;animation-delay:0s"></div>
+    <div class="petal" style="width:10px;height:10px;background:var(--blush);left:22%;animation-duration:15s;animation-delay:3s"></div>
+    <div class="petal" style="width:18px;height:18px;background:var(--lavender);left:38%;animation-duration:11s;animation-delay:1s"></div>
+    <div class="petal" style="width:8px;height:8px;background:var(--butter);left:55%;animation-duration:14s;animation-delay:5s"></div>
+    <div class="petal" style="width:12px;height:12px;background:var(--sage-lt);left:70%;animation-duration:13s;animation-delay:2s"></div>
+    <div class="petal" style="width:16px;height:16px;background:var(--blush);left:85%;animation-duration:10s;animation-delay:4s"></div>
+  </div>
+
+  <!--  Header  -->
+  <header>
+    <a class="logo-wrap" href="home.html">
+      <img src="imgs/logo.jpg"ITZY Logo"/>
+    </a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="home.html#members">ITZY</a>
+      <a href="home.html#noticias">News</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="recopilacion.html">Collection</a>
+      <a href="midzy-world.html" style="color:var(--sage-dk)">MIDZY World</a>
+    </nav>
+  </header>
+
+  <!--  Inicio  -->
+  <section class="mw-hero">
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <span class="deco-star" style="top:20%;left:10%;animation-delay:0s;color:var(--sage)">✦</span>
+    <span class="deco-star" style="top:38%;right:9%;animation-delay:1s;color:var(--blush)">✿</span>
+    <span class="deco-star" style="bottom:18%;left:20%;animation-delay:2s;color:var(--lavender)">✦</span>
+    <span class="deco-star" style="bottom:10%;right:18%;animation-delay:.6s;color:var(--butter)">✾</span>
+
+    <div class="mw-hero-inner">
+      <div class="hero-eyebrow">Global community</div>
+      <h1 class="hero-title">MIDZY<br><em>World</em></h1>
+      <p class="hero-sub">Find the MIDZY community in your country and connect with fans from all over the world ✦</p>
+      <span class="hero-globe">🌸</span>
+    </div>
+
+    <!-- Banner grupo mundial -->
+    <div class="global-banner">
+      <div class="global-card">
+        <div class="global-info">
+          <p class="global-label">✦ Global Group</p>
+          <h2 class="global-name">MIDZY <em>Global</em></h2>
+          <p class="global-desc">
+            MIDZY's global hub. News, translations, streams, fandom projects, and much more, all in one place.
+          </p>
+        </div>
+        
+        <a href="#" target="_blank" rel="noopener" class="global-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Join the group
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mw-body">
+
+    <!-- Latam -->
+    <div class="region-group">
+      <div class="region-label">
+        <span class="region-label-text"><em>Latin America</em></span>
+        <div class="region-label-line"></div>
+      </div>
+      <div class="fanpage-grid">
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇦🇷</span>
+          <div class="fp-info">
+            <div class="fp-country">Argentina</div>
+            <div class="fp-handle">@ITZYArgentina</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇧🇷</span>
+          <div class="fp-info">
+            <div class="fp-country">Brazil</div>
+            <div class="fp-handle">@ITZYBrasil</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇲🇽</span>
+          <div class="fp-info">
+            <div class="fp-country">México</div>
+            <div class="fp-handle">@ITZYMexico</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇨🇱</span>
+          <div class="fp-info">
+            <div class="fp-country">Chile</div>
+            <div class="fp-handle">@ITZYChile</div>
+          </div>
+          <div class="fp-social instagram">
+            <svg viewBox="0 0 24 24" class="icon-ig"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇨🇴</span>
+          <div class="fp-info">
+            <div class="fp-country">Colombia</div>
+            <div class="fp-handle">@ITZYColombia</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇵🇪</span>
+          <div class="fp-info">
+            <div class="fp-country">Perú</div>
+            <div class="fp-handle">@ITZYPeru</div>
+          </div>
+          <div class="fp-social instagram">
+            <svg viewBox="0 0 24 24" class="icon-ig"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇻🇪</span>
+          <div class="fp-info">
+            <div class="fp-country">Venezuela</div>
+            <div class="fp-handle">@ITZYVenezuela</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇵🇦</span>
+          <div class="fp-info">
+            <div class="fp-country">Panama</div>
+            <div class="fp-handle">@ITZYPanama</div>
+          </div>
+          <div class="fp-social tiktok">
+            <svg viewBox="0 0 24 24" class="icon-tiktok"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-6.13 6.33 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Norte america -->
+    <div class="region-group">
+      <div class="region-label">
+        <span class="region-label-text"><em>North america</em></span>
+        <div class="region-label-line"></div>
+      </div>
+      <div class="fanpage-grid">
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇺🇸</span>
+          <div class="fp-info">
+            <div class="fp-country">United States of America</div>
+            <div class="fp-handle">@ITZYinUSA</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇨🇦</span>
+          <div class="fp-info">
+            <div class="fp-country">Canada</div>
+            <div class="fp-handle">@ITZYCanada</div>
+          </div>
+          <div class="fp-social instagram">
+            <svg viewBox="0 0 24 24" class="icon-ig"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Europa -->
+    <div class="region-group">
+      <div class="region-label">
+        <span class="region-label-text"><em>Europe</em></span>
+        <div class="region-label-line"></div>
+      </div>
+      <div class="fanpage-grid">
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇪🇸</span>
+          <div class="fp-info">
+            <div class="fp-country">Spain</div>
+            <div class="fp-handle">@ITZYEspana</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇫🇷</span>
+          <div class="fp-info">
+            <div class="fp-country">France</div>
+            <div class="fp-handle">@ITZYFrance</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇩🇪</span>
+          <div class="fp-info">
+            <div class="fp-country">Germany</div>
+            <div class="fp-handle">@ITZYGermany</div>
+          </div>
+          <div class="fp-social instagram">
+            <svg viewBox="0 0 24 24" class="icon-ig"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇬🇧</span>
+          <div class="fp-info">
+            <div class="fp-country">United Kingdom</div>
+            <div class="fp-handle">@ITZYinUK</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇵🇱</span>
+          <div class="fp-info">
+            <div class="fp-country">Poland</div>
+            <div class="fp-handle">@ITZYPoland</div>
+          </div>
+          <div class="fp-social facebook">
+            <svg viewBox="0 0 24 24" class="icon-fb"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Asia -->
+    <div class="region-group">
+      <div class="region-label">
+        <span class="region-label-text"><em>Asia</em></span>
+        <div class="region-label-line"></div>
+      </div>
+      <div class="fanpage-grid">
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇰🇷</span>
+          <div class="fp-info">
+            <div class="fp-country">South Korea</div>
+            <div class="fp-handle">@ITZY_Korea</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇯🇵</span>
+          <div class="fp-info">
+            <div class="fp-country">Japan</div>
+            <div class="fp-handle">@ITZYJapan</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇵🇭</span>
+          <div class="fp-info">
+            <div class="fp-country">Philippines</div>
+            <div class="fp-handle">@ITZYPhilippines</div>
+          </div>
+          <div class="fp-social instagram">
+            <svg viewBox="0 0 24 24" class="icon-ig"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇹🇭</span>
+          <div class="fp-info">
+            <div class="fp-country">Thailand</div>
+            <div class="fp-handle">@ITZYThailand</div>
+          </div>
+          <div class="fp-social twitter">
+            <svg viewBox="0 0 24 24" class="icon-twitter"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+        </a>
+
+        <a href="#" target="_blank" rel="noopener" class="fp-card">
+          <span class="fp-flag">🇮🇩</span>
+          <div class="fp-info">
+            <div class="fp-country">Indonesia</div>
+            <div class="fp-handle">@ITZYIndonesia</div>
+          </div>
+          <div class="fp-social tiktok">
+            <svg viewBox="0 0 24 24" class="icon-tiktok"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-6.13 6.33 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!--  Footer  -->
+  <footer class="site-footer">
+    <div class="footer-logo">ITZY</div>
+    <div class="footer-center">✦ MIDZY ✦</div>
+    <div class="footer-copy">© 2026 ITZY Fan Page · Made with 💜 by MIDZY</div>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

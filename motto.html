@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>News — ITZY Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+   <link rel="icon" type="image/png" href="imgs/favicon.jpg"/>
+  <script>if(localStorage.getItem("itzy-theme")==="dark")document.body.classList.add("dark");</script>
+  <style>
+
+    /* Inicio del articulo */
+    .article-hero {
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 80% 30%, rgba(242,212,203,.28) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 70%, rgba(148,199,190,.2)  0%, transparent 45%),
+        var(--cream);
+    }
+
+    /* Portada */
+    .article-cover {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: saturate(.95);
+    }
+    /* Placeholder */
+    .article-cover-placeholder {
+      width: 100%; height: 420px;
+      background: linear-gradient(135deg, var(--sage-lt), var(--blush));
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .article-cover-placeholder span:first-child { font-size: 4rem; opacity: .2; }
+    .article-cover-placeholder span:last-child {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(45,58,56,.3);
+    }
+
+    /* Gradiant */
+    .article-cover-wrap {
+      position: relative;
+    }
+    .article-cover-wrap::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 160px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+
+    /* Circulos decorativos */
+    .article-hero .wonder-circle:nth-child(1) { width:200px;height:200px;border-color:rgba(148,199,190,.22);top:10%;right:5%;animation-delay:0s; }
+    .article-hero .wonder-circle:nth-child(2) { width:130px;height:130px;border-color:rgba(242,212,203,.3);bottom:10%;left:5%;animation-delay:2s; }
+
+    /* Wrapper */
+    .article-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      position: relative; z-index: 2;
+    }
+
+    /* Volver */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--font-body); font-size: .72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--ink-lt);
+      transition: color .2s, gap .2s;
+      margin-bottom: 2rem;
+      margin-top: 2.5rem;
+    }
+    .back-btn:hover { color: var(--sage-dk); gap: .8rem; }
+
+    /* Tags y fecha */
+    .article-meta {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .6s .1s both;
+    }
+    .article-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem 1rem;
+      background: var(--sage-xlt);
+      border: 1.5px solid rgba(148,199,190,.3);
+      border-radius: 100px;
+      font-family: var(--font-body); font-size: .62rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--sage-dk);
+    }
+    .article-tag::before { content: '✦'; font-size: .45rem; }
+    .article-date {
+      font-family: var(--font-body); font-size: .72rem;
+      letter-spacing: 2px; color: var(--ink-lt);
+    }
+
+    /* Titulo */
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      letter-spacing: .5px;
+      animation: fadeUp .6s .2s both;
+    }
+    .article-title em { font-style: italic; color: var(--sage-dk); }
+
+    /* Subtitulo y encabezado */
+    .article-lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink-mid);
+      line-height: 1.7;
+      border-left: 3px solid var(--sage);
+      padding-left: 1.2rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .6s .3s both;
+    }
+
+    /* Divisor */
+    .article-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .6s .35s both;
+    }
+    .article-divider::before,
+    .article-divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(148,199,190,.4), transparent);
+    }
+    .article-divider span {
+      font-size: .8rem; color: var(--sage);
+    }
+
+    /* Cuerpo de la noticias */
+    .article-body {
+      font-family: var(--font-body);
+      font-size: .97rem;
+      line-height: 1.9;
+      color: var(--ink-mid);
+      animation: fadeUp .6s .4s both;
+    }
+    .article-body p { margin-bottom: 1.4rem; }
+    .article-body p:last-child { margin-bottom: 0; }
+
+    /* Inline image */
+    .article-body figure {
+      margin: 2.5rem 0;
+    }
+    .article-body figure img {
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,.9);
+      box-shadow: 0 8px 30px rgba(148,199,190,.18);
+    }
+    .article-body figcaption {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: .8rem;
+      color: var(--ink-lt);
+      margin-top: .7rem;
+    }
+
+    /* Quote */
+    .article-body blockquote {
+      margin: 2.5rem 0;
+      padding: 1.5rem 2rem;
+      background: var(--sage-xlt);
+      border-radius: 20px;
+      border-left: 4px solid var(--sage);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .article-body blockquote cite {
+      display: block;
+      margin-top: .8rem;
+      font-family: var(--font-body);
+      font-size: .68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage-dk);
+      font-style: normal;
+    }
+
+    /* Texto resaltado */
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { color: var(--sage-dk); }
+    .article-body a { color: var(--sage-dk); text-decoration: underline; text-underline-offset: 3px; transition: color .2s; }
+    .article-body a:hover { color: var(--sage); }
+
+    /* Tags footer */
+    .article-tags {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(148,199,190,.25);
+      animation: fadeUp .6s .5s both;
+    }
+    .article-tags-label {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--ink-lt); align-self: center;
+      margin-right: .3rem;
+    }
+    .tag-pill {
+      display: inline-flex; align-items: center;
+      padding: .28rem .9rem;
+      background: var(--white);
+      border: 1.5px solid rgba(148,199,190,.3);
+      border-radius: 100px;
+      font-family: var(--font-body); font-size: .62rem; font-weight: 500;
+      letter-spacing: 1.5px; color: var(--ink-mid);
+      transition: background .2s, color .2s;
+    }
+    .tag-pill:hover { background: var(--sage); color: var(--white); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--sage-xlt);
+      border-top: 1.5px solid rgba(148,199,190,.25);
+      padding: 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem; letter-spacing: 6px;
+      color: var(--ink); opacity: .45;
+    }
+    .footer-center {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 5px; color: var(--sage-dk); text-transform: uppercase;
+    }
+    .footer-copy {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 1.5px; color: var(--ink-lt); text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Petalos cayendo -->
+  <div class="float-deco" aria-hidden="true">
+    <div class="petal" style="width:14px;height:14px;background:var(--sage-lt);left:8%;animation-duration:12s;animation-delay:0s"></div>
+    <div class="petal" style="width:10px;height:10px;background:var(--blush);left:22%;animation-duration:15s;animation-delay:3s"></div>
+    <div class="petal" style="width:18px;height:18px;background:var(--lavender);left:38%;animation-duration:11s;animation-delay:1s"></div>
+    <div class="petal" style="width:8px;height:8px;background:var(--butter);left:55%;animation-duration:14s;animation-delay:5s"></div>
+    <div class="petal" style="width:12px;height:12px;background:var(--sage-lt);left:70%;animation-duration:13s;animation-delay:2s"></div>
+    <div class="petal" style="width:16px;height:16px;background:var(--blush);left:85%;animation-duration:10s;animation-delay:4s"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a class="logo-wrap" href="home.html">
+      <img src="imgs/logo.jpg" alt="ITZY Logo"/>
+    </a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="home.html#members">ITZY</a>
+      <a href="home.html#noticias">News</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="recopilacion.html">Collection</a>
+      <a href="midzy-world.html">MIDZY World</a>
+    </nav>
+  </header>
+
+  <article class="article-hero">
+
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+
+    <!-- Imagen de portada -->
+    <div class="article-cover-wrap">
+      <img src="imgs/news/motto/motto_portada.jpg" alt="ITZY Motto">
+    </div>
+
+    <div class="article-wrap">
+
+      <!-- Volver -->
+      <a href="home.html#noticias" class="back-btn">← Back to news</a>
+
+      <!-- Info-->
+      <div class="article-meta">
+        <span class="article-tag">Kpopped · 2025</span>
+        <span class="article-date">August 30, 2025</span>
+      </div>
+
+      <!-- Título -->
+      <h1 class="article-title">
+        <em>ITZY </em> is back!</em>
+      </h1>
+
+      <!-- Bajada -->
+      <p class="article-lead">"ITZY announces it's highly anticipated comeback with 'Motto': Everything we know about their new mini-album"
+      </p>
+
+      <div class="article-divider"><span>✦</span></div>
+
+      <!-- Cuerpo de la noticia -->
+      <div class="article-body">
+
+        <p>
+          The wait is over for MIDZY. After weeks of speculation, <strong>ITZY</strong> has officially announced their comeback with the release of their twelfth mini-album, titled "Motto."
+        </p>
+
+        <p>
+          The announcement was accompanied by a trailer directed by the acclaimed Leá Esmaili, whose vision has given this comeback an aesthetic that breaks from the group’s previous concepts.
+        </p>
+
+        <!-- Imagen de la noticia -->
+        <figure>
+          <img src="imgs/news/motto/motto_logo.jpg" alt="ITZY 'Motto' logo"/>
+          <figcaption>First look at the new logo</figcaption>
+        </figure>
+
+       
+
+        <!-- Cita -->
+        <blockquote>
+          "“My heart fluttered the moment I heard the guide track.”"
+          <cite>— Chaeryeong when asked about the comeback</cite>
+        </blockquote>
+
+        <p>
+          One of the biggest surprises for fans is the official inclusion of the solo tracks the members performed during their recent Tunnel Vision world tour. The album will not only feature the highly anticipated title track but will also serve as the definitive platform for songs such as: "Pocket" by Yeji, "Asylum" by Lia, "Look" by Ryujin, "Undefined" by Chaeryeong, and "Tangerine" by Yuna. </p>
+
+
+      </div>
+
+      <!-- Tags -->
+      <div class="article-tags">
+        <span class="article-tags-label">Tags</span>
+        <span class="tag-pill">ITZY</span>
+        <span class="tag-pill">Comeback</span>
+        <span class="tag-pill">Announcement</span>
+        <span class="tag-pill">Motto</span>
+        <span class="tag-pill">2026</span>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-logo">ITZY</div>
+    <div class="footer-center">✦ MIDZY ✦</div>
+    <div class="footer-copy">© 2026 ITZY Fan Page · Made with 💜 by MIDZY</div>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

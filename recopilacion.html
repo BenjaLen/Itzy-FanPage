@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pictures — ITZY Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+   <link rel="icon" type="image/png" href="imgs/favicon.jpg"/>
+  <script>if(localStorage.getItem("itzy-theme")==="dark")document.body.classList.add("dark");</script>
+  <style>
+
+    /*  Inicio */
+    .photos-hero {
+      padding-top: 72px;
+      padding-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 75% 40%, rgba(203,191,223,.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 65%, rgba(148,199,190,.2)  0%, transparent 45%),
+        var(--cream);
+    }
+    .photos-hero .wonder-circle:nth-child(1) { width:220px;height:220px;border-color:rgba(148,199,190,.22);top:10%;left:3%;animation-delay:0s; }
+    .photos-hero .wonder-circle:nth-child(2) { width:160px;height:160px;border-color:rgba(242,212,203,.3);top:20%;right:5%;animation-delay:2s; }
+    .photos-hero .wonder-circle:nth-child(3) { width:100px;height:100px;border-color:rgba(203,191,223,.28);bottom:8%;left:18%;animation-delay:3s; }
+
+    .photos-hero-inner {
+      position: relative; z-index: 2;
+      padding: 4rem 2rem 0;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body); font-weight: 500; font-size: .72rem;
+      letter-spacing: 6px; text-transform: uppercase; color: var(--sage-dk);
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin-bottom: 1rem; animation: fadeUp .7s .1s both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: inline-block; width: 30px; height: 1px; background: var(--sage);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: .9; color: var(--ink); letter-spacing: 2px;
+      margin-bottom: .6rem; animation: fadeUp .7s .2s both;
+    }
+    .hero-title em { font-style: italic; color: var(--sage-dk); }
+    .hero-sub {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 1.1rem; color: var(--ink-lt);
+      animation: fadeUp .7s .3s both;
+    }
+
+    /*  Filtro  */
+    .filter-bar {
+      display: flex; justify-content: center;
+      gap: .6rem; flex-wrap: wrap;
+      padding: 2.5rem 2rem 0;
+      position: relative; z-index: 2;
+      animation: fadeUp .7s .4s both;
+    }
+    .filter-btn {
+      padding: .45rem 1.3rem;
+      border-radius: 100px;
+      font-family: var(--font-body); font-size: .7rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      border: 1.5px solid rgba(148,199,190,.3);
+      background: var(--white); color: var(--ink-mid);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--sage); border-color: var(--sage);
+      color: var(--white); transform: translateY(-2px);
+    }
+
+    /*  Diseño Masonry  */
+    .masonry-wrap {
+      padding: 3rem 3rem 6rem;
+      columns: 4;
+      column-gap: 1rem;
+    }
+    @media (max-width: 1100px) { .masonry-wrap { columns: 3; } }
+    @media (max-width: 720px)  { .masonry-wrap { columns: 2; } }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,.9);
+      box-shadow: 0 4px 16px rgba(148,199,190,.12);
+      transition: transform .3s, box-shadow .3s;
+      display: block;
+    }
+    .masonry-item:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 14px 36px rgba(148,199,190,.25);
+    }
+    .masonry-item img {
+      width: 100%; height: auto;
+      display: block;
+      transition: filter .3s;
+    }
+    .masonry-item:hover img { filter: saturate(1.1) brightness(1.03); }
+
+    /* Overlay */
+    .masonry-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(148,199,190,.5), transparent 50%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end;
+      padding: 1rem;
+    }
+    .masonry-item:hover .masonry-overlay { opacity: 1; }
+    .masonry-caption {
+      font-family: var(--font-body); font-size: .68rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--white); font-weight: 600;
+    }
+
+    /* Zoom icon */
+    .masonry-zoom {
+      position: absolute; top: .8rem; right: .8rem;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      opacity: 0; transform: scale(.7);
+      transition: opacity .3s, transform .3s;
+    }
+    .masonry-item:hover .masonry-zoom { opacity: 1; transform: scale(1); }
+
+    /*  LIGHTBOX  */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(45,58,56,.92);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw; max-height: 90vh;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: 80vh;
+      border-radius: 20px;
+      border: 3px solid rgba(255,255,255,.15);
+      box-shadow: 0 30px 80px rgba(0,0,0,.4);
+      object-fit: contain;
+      transition: opacity .25s;
+    }
+    .lightbox-caption {
+      font-family: var(--font-body); font-size: .72rem;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+    }
+
+    /* Boton de cerrar */
+    .lightbox-close {
+      position: absolute; top: -3rem; right: 0;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.15); border: none;
+      color: var(--white); font-size: 1.1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,.3); }
+
+    /* Previo / Siguiente */
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,.15); border: none;
+      color: var(--white); font-size: 1.2rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .lightbox-prev { left: -4rem; }
+    .lightbox-next { right: -4rem; }
+    .lightbox-prev:hover,
+    .lightbox-next:hover { background: rgba(255,255,255,.3); }
+
+    /* Petalos decorativos */
+    .lightbox::before {
+      content: '✦';
+      position: absolute; top: 2rem; left: 3rem;
+      font-size: 2rem; color: rgba(148,199,190,.2); pointer-events: none;
+    }
+    .lightbox::after {
+      content: '✿';
+      position: absolute; bottom: 2rem; right: 3rem;
+      font-size: 2rem; color: rgba(242,212,203,.2); pointer-events: none;
+    }
+
+    /*  Footer  */
+    .site-footer {
+      background: var(--sage-xlt);
+      border-top: 1.5px solid rgba(148,199,190,.25);
+      padding: 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem; letter-spacing: 6px;
+      color: var(--ink); opacity: .45;
+    }
+    .footer-center {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 5px; color: var(--sage-dk); text-transform: uppercase;
+    }
+    .footer-copy {
+      font-family: var(--font-body); font-size: .65rem;
+      letter-spacing: 1.5px; color: var(--ink-lt); text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Petalos cayendo -->
+  <div class="float-deco" aria-hidden="true">
+    <div class="petal" style="width:14px;height:14px;background:var(--sage-lt);left:8%;animation-duration:12s;animation-delay:0s"></div>
+    <div class="petal" style="width:10px;height:10px;background:var(--blush);left:22%;animation-duration:15s;animation-delay:3s"></div>
+    <div class="petal" style="width:18px;height:18px;background:var(--lavender);left:38%;animation-duration:11s;animation-delay:1s"></div>
+    <div class="petal" style="width:8px;height:8px;background:var(--butter);left:55%;animation-duration:14s;animation-delay:5s"></div>
+    <div class="petal" style="width:12px;height:12px;background:var(--sage-lt);left:70%;animation-duration:13s;animation-delay:2s"></div>
+    <div class="petal" style="width:16px;height:16px;background:var(--blush);left:85%;animation-duration:10s;animation-delay:4s"></div>
+  </div>
+
+  <!--  Header -->
+  <header>
+    <a class="logo-wrap" href="home.html">
+      <img src="imgs/logo.jpg" alt="ITZY Logo"/>
+    </a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="home.html#members">ITZY</a>
+      <a href="home.html#noticias">News</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="recopilacion.html" style="color:var(--sage-dk)">Collection</a>
+      <a href="midzy-world.html">MIDZY World</a>
+    </nav>
+  </header>
+
+  <!--  Inicio  -->
+  <section class="photos-hero">
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <span class="deco-star" style="top:22%;left:10%;animation-delay:0s;color:var(--sage)">✦</span>
+    <span class="deco-star" style="top:40%;right:8%;animation-delay:1s;color:var(--blush)">✿</span>
+    <span class="deco-star" style="bottom:10%;right:18%;animation-delay:2s;color:var(--lavender)">✦</span>
+
+    <div class="photos-hero-inner">
+      <div class="hero-eyebrow">Photo collection</div>
+      <h1 class="hero-title"><em>Gallery</em></h1>
+      <p class="hero-sub">ITZY's Best moments in pictures  ✦</p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="yeji">Yeji</button>
+      <button class="filter-btn" data-filter="lia">Lia</button>
+      <button class="filter-btn" data-filter="ryujin">Ryujin</button>
+      <button class="filter-btn" data-filter="chaeryeong">Chaeryeong</button>
+      <button class="filter-btn" data-filter="yuna">Yuna</button>
+      <button class="filter-btn" data-filter="Group">Group</button>
+    </div>
+  </section>
+
+  <!-- Querido Thiago del futuro, yo sé que va a llegar un momento que te vas a olvidar todo, por eso escribo
+   para recordarte como agregar fotos, es simple, copia un div entero que tenga la clase masonry-item
+   luego cambia el src(obviamente), luego la categoria dependiendo si es grupal o de una miembro individual
+   y listo, confio en vos, besitos att: Thiago del 27 de abril-->
+
+  <div class="masonry-wrap" id="masonryGrid">
+
+    <div class="masonry-item" data-filter="Group">
+      <img src="imgs/profiles_ideas/itzy/itzy_5.jpeg" alt="ITZY Group"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Group ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="yeji">
+      <img src="imgs/profiles_ideas/yeji/yeji_1.jpeg" alt="Yeji"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Yeji ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="ryujin">
+      <img src="imgs/profiles_ideas/ryu/ryu_2.jpeg" alt="Ryujin"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Ryujin ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="Group">
+      <img src="imgs/profiles_ideas/itzy/itzy_6.jpg" alt="ITZY concierto"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Tunnel Vision Tour ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="lia">
+      <img src="imgs/profiles_ideas/lia/lia_15.jpeg" alt="Lia"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Lia ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="yuna lia">
+      <img src="imgs/profiles_ideas/yuna/lia_and_yuna.jpeg" alt="Yuna"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Yuna ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="Group">
+      <img src="imgs/profiles_ideas/itzy/itzy_7.jpg" alt="ITZY escenario"/>
+      <div class="masonry-overlay"><span class="masonry-caption">On scene ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="chaeryeong">
+      <img src="imgs/profiles_ideas/chae/chae_1.jpeg" alt="Chaeryeong"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Chaeryeong ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="yeji">
+      <img src="imgs/profiles_ideas/yeji/yeji_10.jpg" alt="Yeji stage"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Yeji ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="Group">
+      <img src="imgs/profiles_ideas/itzy/itzy_8.jpg" alt="ITZY concierto 2"/>
+      <div class="masonry-overlay"><span class="masonry-caption">World Tour ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="ryujin lia">
+      <img src="imgs/profiles_ideas/ryu/ryu_and_lia.jpeg" alt="Ryujin 2"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Ryujin ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+    <div class="masonry-item" data-filter="Group">
+      <img src="imgs/profiles_ideas/itzy/itzy_2.jpeg" alt="ITZY Group 2"/>
+      <div class="masonry-overlay"><span class="masonry-caption">Group ✦</span></div>
+      <div class="masonry-zoom">🔍</div>
+    </div>
+
+  </div>
+
+  <!--  Lightbox  -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>
+      <button class="lightbox-prev" id="lbPrev" aria-label="Anterior">‹</button>
+      <img class="lightbox-img" id="lbImg" src="" alt=""/>
+      <button class="lightbox-next" id="lbNext" aria-label="Siguiente">›</button>
+      <p class="lightbox-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <!--  Footer  -->
+  <footer class="site-footer">
+    <div class="footer-logo">ITZY</div>
+    <div class="footer-center">✦ MIDZY ✦</div>
+    <div class="footer-copy">© 2026 ITZY Fan Page · Made with 💜 by MIDZY</div>
+  </footer>
+
+<script>
+    // Filtros
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items      = document.querySelectorAll('.masonry-item');
+ 
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+ 
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          const match = filter === 'all' || item.dataset.filter.split(' ').includes(filter);
+          if (match) {
+            item.style.display       = 'block';
+            item.style.opacity       = '1';
+            item.style.transform     = '';
+            item.style.pointerEvents = 'all';
+          } else {
+            item.style.opacity       = '0';
+            item.style.transform     = 'scale(0.95)';
+            item.style.pointerEvents = 'none';
+            // Después de la transición, ocultar para que la grilla se reordene
+            setTimeout(() => {
+              if (btn.classList.contains('active')) {
+                item.style.display = 'none';
+              }
+            }, 300);
+          }
+        });
+      });
+    });
+ 
+    // Lightbox
+    const lightbox  = document.getElementById('lightbox');
+    const lbImg     = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbClose   = document.getElementById('lbClose');
+    const lbPrev    = document.getElementById('lbPrev');
+    const lbNext    = document.getElementById('lbNext');
+ 
+    let currentIndex = 0;
+    let visibleItems = [];
+ 
+    function getVisible() {
+      return [...items].filter(i => i.style.pointerEvents !== 'none');
+    }
+ 
+    function openLightbox(index) {
+      visibleItems = getVisible();
+      currentIndex = index;
+      const item = visibleItems[currentIndex];
+      lbImg.src        = item.querySelector('img').src;
+      lbImg.alt        = item.querySelector('img').alt;
+      lbCaption.textContent = item.querySelector('.masonry-caption').textContent;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+ 
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lbImg.src = '';
+    }
+ 
+    function navigate(dir) {
+      visibleItems = getVisible();
+      currentIndex = (currentIndex + dir + visibleItems.length) % visibleItems.length;
+      const item = visibleItems[currentIndex];
+      lbImg.style.opacity = '0';
+      setTimeout(() => {
+        lbImg.src        = item.querySelector('img').src;
+        lbImg.alt        = item.querySelector('img').alt;
+        lbCaption.textContent = item.querySelector('.masonry-caption').textContent;
+        lbImg.style.opacity = '1';
+      }, 200);
+    }
+ 
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => {
+        visibleItems = getVisible();
+        const vIndex = visibleItems.indexOf(item);
+        openLightbox(vIndex);
+      });
+    });
+ 
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    lbPrev.addEventListener('click', () => navigate(-1));
+    lbNext.addEventListener('click', () => navigate(1));
+ 
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape')      closeLightbox();
+      if (e.key === 'ArrowLeft')   navigate(-1);
+      if (e.key === 'ArrowRight')  navigate(1);
+    });
+  </script>
+<script src="script.js"></script>
+</body>
+</html>

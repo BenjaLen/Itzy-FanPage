@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ITZY — Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="imgs/favicon.jpg"/>
+  <script>if(localStorage.getItem("itzy-theme")==="dark")document.body.classList.add("dark");</script>
+</head>
+<body>
+
+  <!-- Petalos cayendo -->
+  <div class="float-deco" aria-hidden="true">
+    <div class="petal" style="width:14px;height:14px;background:var(--sage-lt);left:8%;animation-duration:12s;animation-delay:0s"></div>
+    <div class="petal" style="width:10px;height:10px;background:var(--blush);left:22%;animation-duration:15s;animation-delay:3s"></div>
+    <div class="petal" style="width:18px;height:18px;background:var(--lavender);left:38%;animation-duration:11s;animation-delay:1s"></div>
+    <div class="petal" style="width:8px;height:8px;background:var(--butter);left:55%;animation-duration:14s;animation-delay:5s"></div>
+    <div class="petal" style="width:12px;height:12px;background:var(--sage-lt);left:70%;animation-duration:13s;animation-delay:2s"></div>
+    <div class="petal" style="width:16px;height:16px;background:var(--blush);left:85%;animation-duration:10s;animation-delay:4s"></div>
+    <div class="petal" style="width:9px;height:9px;background:var(--lavender);left:92%;animation-duration:16s;animation-delay:6s"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a class="logo-wrap" href="#home">
+      <img src="imgs/logo.jpg" alt="ITZY Logo"/>
+    </a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#members">ITZY</a>
+      <a href="#noticias">News</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="recopilacion.html">Collection</a>
+      <a href="midzy-world.html">MIDZY World</a>
+    </nav>
+  </header>
+
+  <!--  Primera seccion -->
+  <section id="home">
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <div class="wonder-circle"></div>
+    <div class="hero-deco-letter"></div>
+    <span class="deco-star" style="top:18%;left:12%;animation-delay:0s;color:var(--sage)">✦</span>
+    <span class="deco-star" style="top:30%;right:18%;animation-delay:1s;color:var(--blush)">✿</span>
+    <span class="deco-star" style="bottom:25%;left:20%;animation-delay:2s;color:var(--lavender)">✦</span>
+    <span class="deco-star" style="top:60%;right:10%;animation-delay:.5s;color:var(--butter)">✾</span>
+    <span class="deco-star" style="bottom:15%;right:25%;animation-delay:1.5s;color:var(--sage)">✦</span>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">3rd World Tour · 2025 / 2026</div>
+      <h1 class="hero-title">ITZY<br><em>Live</em></h1>
+      <p class="hero-sub">A tour you can't miss</p>
+      <a href="https://www.ticketmaster.com" target="_blank" rel="noopener" class="btn-ticket">Get your tickets now on sale!</a>
+    </div>
+  </section>
+
+  <!-- division y contador -->
+  <div class="wave-div">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#94c7be"/>
+    </svg>
+  </div>
+
+  <!-- Contador -->
+  <section id="countdown">
+    <div class="countdown-inner">
+      <div>
+        <p class="cd-section-tag">Next comeback</p>
+        <h2 class="cd-title">Get<br><em>Ready</em></h2>
+        <p class="comeback-date">18 · 05 · 2026</p>
+
+      </div>
+      <div class="clock-grid">
+        <div class="clock-unit"><div class="clock-num" id="cd-days">00</div><div class="clock-label">Days</div></div>
+        <div class="clock-unit"><div class="clock-num" id="cd-hours">00</div><div class="clock-label">Hours</div></div>
+        <div class="clock-unit"><div class="clock-num" id="cd-mins">00</div><div class="clock-label">Minutes</div></div>
+        <div class="clock-unit"><div class="clock-num" id="cd-secs">00</div><div class="clock-label">Seconds</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-div" style="background:var(--sage)">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 C360,0 1080,60 1440,30 L1440,0 L0,0 Z" fill="#e0f0ed"/>
+    </svg>
+  </div>
+
+  <!-- Miembros  -->
+  <section class="section-wrap" id="members" style="background:var(--sage-xlt)">
+    <p class="section-tag">The Monster Rookies</p>
+    <h2 class="section-title">The <em>Girls</em></h2>
+    <p class="section-sub">Click to learn about each one</p>
+    <div class="members-grid">
+      <a href="yeji.html" class="member-card">
+        <img src="imgs/yeji_motto.jpg" alt="Yeji">
+        <div class="member-info"><div class="member-name">Yeji</div><div class="member-role">Leader · Main Dancer</div><div class="member-cta">See Profile →</div></div>
+      </a>
+      <a href="lia.html" class="member-card">
+        <img src="imgs/lia_motto.jpg" alt="Lia">
+        <div class="member-info"><div class="member-name">Lia</div><div class="member-role">Main Vocalist</div><div class="member-cta">See Profile →</div></div>
+      </a>
+      <a href="ryujin.html" class="member-card">
+        <img src="imgs/ryu_motto.jpg" alt="Ryujin">
+        <div class="member-info"><div class="member-name">Ryujin</div><div class="member-role">Center · Lead Dancer</div><div class="member-cta">See Profile →</div></div>
+      </a>
+      <a href="chaeryeong.html" class="member-card">
+        <img src="imgs/chae_motto2.jpg" alt="Chaeryeong">
+        <div class="member-info"><div class="member-name">Chaeryeong</div><div class="member-role">Main Dancer</div><div class="member-cta">See Profile →</div></div>
+      </a>
+      <a href="yuna.html" class="member-card">
+        <img src="imgs/yuna_motto2.jpg" alt="Yuna">
+        <div class="member-info"><div class="member-name">Yuna</div><div class="member-role">Maknae · Visual</div><div class="member-cta">See Profile →</div></div>
+      </a>
+    </div>
+  </section>
+
+  <!--  Noticias  -->
+  <section class="section-wrap" id="noticias" style="background:var(--cream)">
+    <p class="section-tag">What's going on?</p>
+    <h2 class="section-title"><em>News</em></h2>
+    <p class="section-sub">The last on Itzy's World</p>
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="news-img-wrap"><img class="news-img" src="imgs/news/motto_announce.png" alt="Tour"></div>
+        <div class="news-body"><p class="news-tag">Comeback</p><h3 class="news-title">ITZY announces new comeback</h3><p class="news-desc">The group announces the news most awaited by fans</p><a href="motto.html" class="news-link">Read more →</a></div>
+      </article>
+      <article class="news-card">
+        <div class="news-img-wrap"><img class="news-img" src="imgs/news/thats_a_no_no.jpg" alt="Viral"></div>
+        <div class="news-body"><p class="news-tag">Music · 2026</p><h3 class="news-title">Viral Success!</h3><p class="news-desc"> A live performance clip of their 2020 song "That's a No No" recently went viral, causing the track to enter the Top 100 on Melon. </p><a href="#" class="news-link">Read more →</a></div>
+      </article>
+      <article class="news-card">
+        <div class="news-img-wrap"><img class="news-img" src="imgs/news/yuna_ice_cream.jpg" alt="Yuna"></div>
+        <div class="news-body"><p class="news-tag">Solo · Yuna</p><h3 class="news-title">Yuna makes her solo debut with her EP "Ice Cream"</h3><p class="news-desc">The group's maknae launched her first solo production with great success on global platforms.</p><a href="#" class="news-link">Read more →</a></div>
+      </article>
+      <article class="news-card">
+        <div class="news-img-wrap"><img class="news-img" src="imgs/news/itzy_kpopped.jpg" alt="KPOPPED"></div>
+        <div class="news-body"><p class="news-tag">TV · Apple TV+</p><h3 class="news-title">ITZY participates in KPOPPED, the Apple TV+ reality show</h3><p class="news-desc">The group competed alongside international artists on the platform's hit music show.</p><a href="spice-girls.html" class="news-link">Read more →</a></div>
+      </article>
+      <article class="news-card">
+        <div class="news-img-wrap"><img class="news-img" src="imgs/news/itzy_collector.jpg" alt="Collector"></div>
+        <div class="news-body"><p class="news-tag">Japan · Album</p><h3 class="news-title">Collector: The second Japanese album is now available</h3><p class="news-desc">Released in October 2025, it includes Japanese versions of his greatest hits.</p><a href="#" class="news-link">Read more →</a></div>
+      </article>
+      <article class="news-card">
+        <div class="news-img-wrap"><img class="news-img" src="imgs/news/itzy_renewal.jpg" alt="Contract"></div>
+        <div class="news-body"><p class="news-tag">Fandom · MIDZY</p><h3 class="news-title">ITZY is here to stay</h3><p class="news-desc">The five members renewed their contract with the agency, confirming the group's continuity.</p><a href="#" class="news-link">Read more →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!--  Performances  -->
+  <section class="section-wrap" id="videos" style="background:var(--blush)">
+    <p class="section-tag">On stage</p>
+    <h2 class="section-title"><em>Performances</em></h2>
+    <p class="section-sub">The best live moments ✦</p>
+    <div class="videos-grid">
+      <div class="video-wrap"><iframe width="350" height="315" src="https://www.youtube.com/embed/xNmzNA2ezkg?si=cOD2hzfJvfvb5ec9" title="ITZY THAT'S A NONO IN SYDNEY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video-wrap"><iframe width="350" height="315" src="https://www.youtube.com/embed/uOp3mV_5tdg?si=7tbnQFwZmhF6kS1w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video-wrap"><iframe width="360" height="315" src="https://www.youtube.com/embed/oa1_7Wa4NUk?si=g751q1cuAMMOchcx" title="ITZY TUNNEL VISION STUDIO CHOOM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video-wrap"><iframe width="350" height="315" src="https://www.youtube.com/embed/1jKnI_ib8c8?si=NHDEJOhOFtiFMoak" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </div>
+  </section>
+
+  <!--  Galería  -->
+  <section class="section-wrap" id="galeria" style="background:var(--cream)">
+    <p class="section-tag">Moments</p>
+    <h2 class="section-title"><em>Gallery</em></h2>
+    <p class="section-sub">Group photos ✦</p>
+    <div class="gallery-grid">
+      <div class="g-item"><img src="imgs/profiles_ideas/itzy/itzy_1.jpeg" alt="foto 1"></div>
+      <div class="g-item"><img src="imgs/profiles_ideas/itzy/itzy_3.jpeg" alt="foto 2"></div>
+      <div class="g-item"><img src="imgs/profiles_ideas/ryu/ryu_and_lia.jpeg" alt="foto 3"></div>
+      <div class="g-item"><img src="imgs/profiles_ideas/itzy/itzy_4.jpeg" alt="foto 4"></div>
+      <div class="g-item"><img src="imgs/profiles_ideas/lia/lia_6.jpeg" alt="foto 5"></div>
+      <div class="g-item"><img src="imgs/profiles_ideas/yeji/yeji_6.jpeg" alt="foto 6"></div>
+      <div class="g-item"><img src="imgs/profiles_ideas/chae/chae_2.jpeg" alt="foto 7"></div>
+    </div>
+  </section>
+
+  <!--  Redes  -->
+  <section id="redes">
+    <p class="section-tag" style="justify-content:center">Follow them</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:.4rem"><em>Social Networks</em></h2>
+    <p class="social-sub">Connect with ITZY on all platforms ✦</p>
+    <div class="social-grid">
+      <a href="https://www.instagram.com/itzy.all.in.us/" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a href="https://twitter.com/ITZYOfficial" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Twitter / X
+      </a>
+      <a href="https://www.youtube.com/@ITZY" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+        YouTube
+      </a>
+      <a href="https://www.tiktok.com/@itzyofficial" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+        TikTok
+      </a>
+      <a href="https://open.spotify.com/artist/3HqSLMAZ3g3d5poNaI7GOU" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8 14.5c2.5-1 5.5-.8 7.5.5" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M7.5 11.5c3-1.2 6.5-1 9 .7" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M7 8.5c3.5-1.4 7.5-1.2 10.5 1" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        Spotify
+      </a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
